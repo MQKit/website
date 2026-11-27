@@ -14,6 +14,8 @@ export const INSTALLER_NAME = `MQKit-setup-${LATEST_VERSION}.exe`;
 // by tag: the link names the exact file the SHA-256 is for
 export const DOWNLOAD = `${REPO}/releases/download/v${LATEST_VERSION}/${INSTALLER_NAME}`;
 /** From scripts\package.ps1 -Release; empty until the first release. */
+/** The homepage's first download: MQKit's page on dAppCDN (the same installer, mirrored). */
+export const DAPPCDN = "https://dappcdn.com/download/utilities/mqkit";
 export const INSTALLER_SHA256 = "09a80c9f880e472833aa14be0a702b4556f9b553d0f2975a252a3feaa37fab54";
 export const INSTALLER_SIZE = "15 MB";
 /** Until the first release, the download buttons say "coming soon". */

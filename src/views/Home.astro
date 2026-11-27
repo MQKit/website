@@ -7,7 +7,7 @@ import TourPlayer from "../components/TourPlayer.astro";
 import ToolIndex from "../components/ToolIndex.astro";
 import { TOOLS } from "../data/tools";
 import { FAQ } from "../data/faq";
-import { APP_NAME, INSTALLER_SIZE, LATEST_VERSION } from "../site";
+import { APP_NAME, DAPPCDN, DOWNLOAD, DOWNLOAD_READY, INSTALLER_SIZE, LATEST_VERSION } from "../site";
 
 const description =
   "Free Windows app: compress PDF, PDF to Word, merge PDF, HEIC to JPG, video to MP3 and more. Works offline: your files are never uploaded.";
@@ -24,9 +24,14 @@ const description =
           no size limit, no queue and nothing to sign up for.
         </p>
         <div class="cta">
-          <DownloadButton large />
+          {DOWNLOAD_READY ? (
+            <a class="btn btn-primary btn-lg" href={DAPPCDN}><Icon name="download" />Download from dAppCDN</a>
+          ) : (
+            <DownloadButton large />
+          )}
           <a class="btn btn-lg" href="/tools/">See all {TOOLS.length} tools</a>
         </div>
+        {DOWNLOAD_READY && <a class="direct" href={DOWNLOAD} data-windows-only>Direct download from GitHub</a>}
       </div>
 
       <!-- The tour's first frame: a click plays it (with sound) in the tour player. -->
@@ -183,6 +188,16 @@ const description =
     gap: 12px;
     flex-wrap: wrap;
     margin-top: 30px;
+  }
+  .direct {
+    display: inline-block;
+    margin-top: 14px;
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .direct:hover {
+    color: var(--text);
   }
   .poster {
     position: relative;
