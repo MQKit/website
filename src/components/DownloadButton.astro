@@ -5,9 +5,11 @@ import { DOWNLOAD, DOWNLOAD_READY, LATEST_VERSION } from "../site";
 interface Props {
   small?: boolean;
   large?: boolean;
+  /** The coral button, on navy bands. */
+  bright?: boolean;
 }
-const { small = false, large = false } = Astro.props;
-const cls = ["btn btn-primary", { "btn-sm": small, "btn-lg": large }];
+const { small = false, large = false, bright = false } = Astro.props;
+const cls = ["btn", bright ? "btn-bright" : "btn-primary", { "btn-sm": small, "btn-lg": large }];
 // Until the installer is published, the button leads to the download page, which says it's coming.
 const href = DOWNLOAD_READY ? DOWNLOAD : "/download/";
 ---
@@ -33,11 +35,11 @@ const href = DOWNLOAD_READY ? DOWNLOAD : "/download/";
 </style>
 <style is:global>
   :root[data-theme="dark"] .btn-primary .ver {
-    background: rgba(0, 0, 0, 0.14);
+    background: rgba(10, 16, 38, 0.12);
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) .btn-primary .ver {
-      background: rgba(0, 0, 0, 0.14);
+      background: rgba(10, 16, 38, 0.12);
     }
   }
 </style>

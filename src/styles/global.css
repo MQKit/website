@@ -1,67 +1,87 @@
-@import "@fontsource-variable/inter/opsz.css";
+@import "@fontsource-variable/bricolage-grotesque/opsz.css";
+@import "@fontsource-variable/figtree";
 @import "@fontsource-variable/geist-mono";
 
 /*
- * Layout idea: a product manual. Left-aligned text, hairline rules between
- * sections, real screenshots, and file facts (names, sizes, formats,
- * versions) set in mono. One colour, the app icon's blue; green and amber
- * only for status.
+ * The look comes from the app icon: a deep blue plate and the coloured
+ * ribbons a file turns into. Navy bands (header, page heads, footer) frame
+ * warm "paper" pages; the four ribbon colours mark kinds of files. Headings
+ * in Bricolage Grotesque, text in Figtree, file facts in mono.
  */
 :root {
-  --bg: #ffffff;
-  --bg-alt: #f6f7f9;
+  --bg: #fbf8f2;
+  --bg-alt: #f4efe5;
   --surface: #ffffff;
-  --line: #e4e7ec;
-  --line-strong: #cfd4dc;
-  --text: #15181e;
-  --muted: #545c6a;
-  --dim: #868d99;
-  --accent: #1f5fae;
-  --accent-hover: #184d8f;
-  --accent-soft: #edf3fb;
-  --ok: #1c7c4f;
-  --soon: #9a5b0b;
-  --code-bg: #f1f3f6;
-  --display: "Segoe UI Variable Display", "Segoe UI", "Inter Variable", system-ui, sans-serif;
-  --sans: "Segoe UI Variable Text", "Segoe UI", "Inter Variable", system-ui, sans-serif;
+  --line: #e8e1d4;
+  --line-strong: #d5cab6;
+  --text: #121833;
+  --muted: #50566c;
+  --dim: #858a9b;
+  --accent: #2350c8;
+  --accent-hover: #183c9e;
+  --accent-soft: #e7edfb;
+  --ok: #13805a;
+  --soon: #a05f0a;
+  --code-bg: #efe9dd;
+  /* the navy bands: the same in both themes, a shade deeper in dark */
+  --ink: #0e1b4f;
+  --ink-2: #16297a;
+  --ink-text: #f3f1ea;
+  --ink-muted: #b8bfdc;
+  --ink-line: rgba(255, 255, 255, 0.14);
+  /* the ribbons */
+  --coral: #ff6740;
+  --amber: #ffb429;
+  --mint: #1cc28c;
+  --sky: #33a6f4;
+  --shadow: 0 1px 2px rgba(18, 24, 51, 0.06), 0 12px 32px -14px rgba(18, 24, 51, 0.22);
+  --display: "Bricolage Grotesque Variable", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --sans: "Figtree Variable", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
   --mono: "Geist Mono Variable", "Cascadia Mono", Consolas, ui-monospace, monospace;
-  --radius: 8px;
+  --radius: 12px;
+  --radius-lg: 20px;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #111317;
-    --bg-alt: #16191e;
-    --surface: #181b21;
-    --line: #262a32;
-    --line-strong: #363b45;
-    --text: #e8eaee;
-    --muted: #a3a9b4;
-    --dim: #737a87;
-    --accent: #7eaee8;
-    --accent-hover: #a2c5f0;
-    --accent-soft: #1a2433;
-    --ok: #5cc493;
-    --soon: #e0a447;
-    --code-bg: #1d2027;
+    --bg: #0a1026;
+    --bg-alt: #0d1430;
+    --surface: #111a3a;
+    --line: #1e2852;
+    --line-strong: #2d3a6c;
+    --text: #eef0f8;
+    --muted: #a9b0cc;
+    --dim: #79809f;
+    --accent: #93b2ff;
+    --accent-hover: #b6cbff;
+    --accent-soft: #18224a;
+    --ok: #4fd3a0;
+    --soon: #f0b252;
+    --code-bg: #172045;
+    --ink: #060b1d;
+    --ink-2: #0d1a4a;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 16px 40px -16px rgba(0, 0, 0, 0.6);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #111317;
-  --bg-alt: #16191e;
-  --surface: #181b21;
-  --line: #262a32;
-  --line-strong: #363b45;
-  --text: #e8eaee;
-  --muted: #a3a9b4;
-  --dim: #737a87;
-  --accent: #7eaee8;
-  --accent-hover: #a2c5f0;
-  --accent-soft: #1a2433;
-  --ok: #5cc493;
-  --soon: #e0a447;
-  --code-bg: #1d2027;
+  --bg: #0a1026;
+  --bg-alt: #0d1430;
+  --surface: #111a3a;
+  --line: #1e2852;
+  --line-strong: #2d3a6c;
+  --text: #eef0f8;
+  --muted: #a9b0cc;
+  --dim: #79809f;
+  --accent: #93b2ff;
+  --accent-hover: #b6cbff;
+  --accent-soft: #18224a;
+  --ok: #4fd3a0;
+  --soon: #f0b252;
+  --code-bg: #172045;
+  --ink: #060b1d;
+  --ink-2: #0d1a4a;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 16px 40px -16px rgba(0, 0, 0, 0.6);
   color-scheme: dark;
 }
 
@@ -70,13 +90,14 @@
 }
 html {
   -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 80px;
 }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
   font-family: var(--sans);
-  font-size: 16px;
+  font-size: 16.5px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
@@ -96,28 +117,28 @@ h1,
 h2,
 h3 {
   margin: 0 0 0.5em;
-  font-weight: 600;
+  font-weight: 650;
   text-wrap: balance;
 }
 h1,
 h2 {
   font-family: var(--display);
   font-optical-sizing: auto;
-  font-weight: 600;
+  font-weight: 700;
 }
 h1 {
-  font-size: clamp(2.2rem, 4.4vw, 3.3rem);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.4rem, 5.6vw, 4.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
 }
 h2 {
-  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
-  line-height: 1.15;
-  letter-spacing: -0.015em;
+  font-size: clamp(1.75rem, 3.2vw, 2.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
 }
 h3 {
-  font-size: 1rem;
-  line-height: 1.4;
+  font-size: 1.06rem;
+  line-height: 1.35;
   letter-spacing: -0.005em;
 }
 p {
@@ -126,18 +147,18 @@ p {
 code,
 .mono {
   font-family: var(--mono);
-  font-size: 0.88em;
+  font-size: 0.86em;
   font-variant-numeric: tabular-nums;
 }
 .wrap {
-  width: min(1120px, 100% - 40px);
+  width: min(1160px, 100% - 40px);
   margin-inline: auto;
 }
 .lead {
-  font-size: 1.125rem;
+  font-size: 1.18rem;
   line-height: 1.55;
   color: var(--muted);
-  max-width: 58ch;
+  max-width: 60ch;
 }
 .muted {
   color: var(--muted);
@@ -160,68 +181,121 @@ code,
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: 6px;
+}
+::selection {
+  background: color-mix(in srgb, var(--amber) 45%, transparent);
 }
 
-/* Buttons */
+/* Buttons: pills. Primary is ink on paper (paper on ink in dark); "bright" is
+   the coral ribbon, for the main download. */
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: var(--radius);
-  border: 1px solid var(--line-strong);
+  justify-content: center;
+  gap: 9px;
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line-strong);
   background: var(--surface);
   color: var(--text);
   font: inherit;
-  font-size: 0.94rem;
-  font-weight: 550;
+  font-size: 0.96rem;
+  font-weight: 650;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.12s, border-color 0.12s;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.15s, box-shadow 0.15s;
 }
 .btn:hover {
   color: var(--text);
-  border-color: var(--dim);
+  border-color: var(--text);
+}
+.btn:active {
+  transform: translateY(1px);
 }
 .btn-primary {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--ink);
+  border-color: var(--ink);
   color: #fff;
 }
 .btn-primary:hover {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
+  background: var(--ink-2);
+  border-color: var(--ink-2);
   color: #fff;
 }
 :root[data-theme="dark"] .btn-primary,
 :root[data-theme="dark"] .btn-primary:hover {
-  color: #0d1117;
+  background: var(--ink-text);
+  border-color: var(--ink-text);
+  color: #0a1026;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .btn-primary,
   :root:not([data-theme="light"]) .btn-primary:hover {
-    color: #0d1117;
+    background: var(--ink-text);
+    border-color: var(--ink-text);
+    color: #0a1026;
   }
 }
+.btn-bright,
+:root .btn-bright:hover {
+  background: var(--coral);
+  border-color: var(--coral);
+  color: #fff;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 10px 24px -10px rgba(255, 103, 64, 0.75);
+}
+:root .btn-bright:hover {
+  background: #ff7a57;
+  border-color: #ff7a57;
+  transform: translateY(-1px);
+}
+/* On navy bands the main button is always the coral one. */
+:root .page-head .btn-primary,
+:root .band .btn-primary {
+  background: var(--coral);
+  border-color: var(--coral);
+  color: #fff;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 10px 24px -10px rgba(255, 103, 64, 0.75);
+}
+:root .page-head .btn-primary:hover,
+:root .band .btn-primary:hover {
+  background: #ff7a57;
+  border-color: #ff7a57;
+  color: #fff;
+}
+:root .page-head .btn-primary .ver,
+:root .band .btn-primary .ver {
+  background: rgba(255, 255, 255, 0.22);
+}
+/* On a navy band: a light outline. */
+.btn-ghost {
+  background: transparent;
+  border-color: var(--ink-line);
+  color: var(--ink-text);
+}
+.btn-ghost:hover {
+  border-color: var(--ink-text);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+}
 .btn-lg {
-  height: 46px;
-  padding: 0 20px;
-  font-size: 1rem;
+  height: 52px;
+  padding: 0 26px;
+  font-size: 1.02rem;
 }
 .btn-sm {
-  height: 34px;
-  padding: 0 12px;
-  font-size: 0.88rem;
+  height: 36px;
+  padding: 0 15px;
+  font-size: 0.9rem;
 }
 .btn svg {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
 }
 .btn-link {
-  font-weight: 550;
+  font-weight: 650;
   text-decoration: none;
 }
 .btn-link:hover {
@@ -244,54 +318,93 @@ code,
 
 /* Sections */
 .section {
-  padding: 72px 0;
-  border-top: 1px solid var(--line);
+  padding: 96px 0;
 }
 .section.alt {
   background: var(--bg-alt);
 }
 .section-head {
-  max-width: 640px;
-  margin-bottom: 36px;
+  max-width: 680px;
+  margin-bottom: 44px;
+}
+.section-head.center {
+  margin-inline: auto;
+  text-align: center;
 }
 .section-head p {
   color: var(--muted);
+  font-size: 1.08rem;
   margin: 0;
 }
+/* A small line above a heading, with the four ribbon colours as a dash. */
 .label {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-family: var(--mono);
   font-size: 0.78rem;
-  color: var(--dim);
-  margin-bottom: 10px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+.label::before {
+  content: "";
+  width: 28px;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--coral) 0 25%, var(--amber) 25% 50%, var(--mint) 50% 75%, var(--sky) 75%);
 }
 
-/* Product shots sit on a backdrop in the manner of a Windows 11 wallpaper. */
+/* Navy bands */
+.band {
+  position: relative;
+  background:
+    radial-gradient(900px 520px at 12% -10%, rgba(83, 128, 255, 0.35), transparent 60%),
+    radial-gradient(700px 500px at 100% 0%, rgba(51, 166, 244, 0.18), transparent 60%),
+    var(--ink);
+  color: var(--ink-text);
+  isolation: isolate;
+}
+.band h1,
+.band h2,
+.band h3 {
+  color: #fff;
+}
+.band .lead,
+.band .muted {
+  color: var(--ink-muted);
+}
+.band a:not(.btn) {
+  color: #fff;
+}
+.band .label {
+  color: var(--ink-muted);
+}
+
+/* Product shots sit on a navy backdrop with the ribbons behind. */
 .backdrop {
   position: relative;
   overflow: hidden;
-  border-radius: 18px;
+  border-radius: var(--radius-lg);
   background:
-    radial-gradient(70% 90% at 12% 105%, #0a2f78 0%, transparent 60%),
-    radial-gradient(60% 70% at 92% -5%, #9fd3ff 0%, transparent 60%),
-    radial-gradient(50% 60% at 60% 40%, #3f86e8 0%, transparent 70%),
-    linear-gradient(155deg, #4b8fe6 0%, #1f5fc0 45%, #0d3a8f 100%);
+    radial-gradient(70% 90% at 0% 0%, rgba(99, 140, 255, 0.55), transparent 60%),
+    linear-gradient(160deg, #1c3a9c 0%, #0f2266 55%, #0a1640 100%);
   isolation: isolate;
 }
-.backdrop::after {
-  /* a fine grain, so the gradient doesn't band */
+.backdrop::before {
+  /* the ribbons, flowing in from the right */
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  opacity: 0.18;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
-  mix-blend-mode: overlay;
+  background: url("/ribbons.svg") right -40px bottom -30px / 75% auto no-repeat;
+  opacity: 0.9;
 }
 .backdrop img.window {
   display: block;
-  border-radius: 10px;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12), 0 30px 70px -20px rgba(3, 18, 56, 0.65), 0 10px 24px -12px rgba(3, 18, 56, 0.5);
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12), 0 30px 70px -20px rgba(3, 10, 40, 0.75), 0 10px 24px -12px rgba(3, 10, 40, 0.55);
 }
 
 /* Screenshots follow the theme. */
@@ -312,42 +425,50 @@ code,
     display: block !important;
   }
 }
-/* In dark mode the backdrop is the night version of the same wallpaper. */
-:root[data-theme="dark"] .backdrop {
-  background:
-    radial-gradient(70% 90% at 12% 105%, #04163d 0%, transparent 60%),
-    radial-gradient(60% 70% at 92% -5%, #2f6fc4 0%, transparent 60%),
-    radial-gradient(50% 60% at 60% 40%, #163f86 0%, transparent 70%),
-    linear-gradient(155deg, #1b3f7d 0%, #0e2856 50%, #071533 100%);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .backdrop {
-    background:
-      radial-gradient(70% 90% at 12% 105%, #04163d 0%, transparent 60%),
-      radial-gradient(60% 70% at 92% -5%, #2f6fc4 0%, transparent 60%),
-      radial-gradient(50% 60% at 60% 40%, #163f86 0%, transparent 70%),
-      linear-gradient(155deg, #1b3f7d 0%, #0e2856 50%, #071533 100%);
-  }
-}
 
-/* Text pages */
+/* Text pages: a navy head band, ribbons along its foot. */
 .page-head {
-  padding: 56px 0 36px;
-  border-bottom: 1px solid var(--line);
+  position: relative;
+  padding: 64px 0 72px;
+  background:
+    radial-gradient(800px 420px at 8% -20%, rgba(83, 128, 255, 0.35), transparent 60%),
+    var(--ink);
+  color: var(--ink-text);
+  overflow: hidden;
+  isolation: isolate;
+}
+.page-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 8px;
+  background: linear-gradient(90deg, var(--coral) 0 25%, var(--amber) 25% 50%, var(--mint) 50% 75%, var(--sky) 75%);
 }
 .page-head h1 {
+  color: #fff;
   margin-bottom: 0.3em;
+  font-size: clamp(2.2rem, 4.6vw, 3.5rem);
 }
 .page-head .lead {
   margin: 0;
+  color: var(--ink-muted);
+}
+.page-head a:not(.btn) {
+  color: #fff;
+}
+.page-head .dim,
+.page-head .muted {
+  color: var(--ink-muted);
 }
 .prose {
-  max-width: 68ch;
-  padding: 40px 0 88px;
+  max-width: 70ch;
+  padding: 48px 0 96px;
 }
 .prose h2 {
   margin-top: 1.8em;
-  font-size: 1.3rem;
+  font-size: 1.5rem;
 }
 .prose li {
   margin-bottom: 0.4em;
@@ -355,8 +476,8 @@ code,
 .prose code,
 .code-inline {
   background: var(--code-bg);
-  border-radius: 4px;
-  padding: 1px 5px;
+  border-radius: 5px;
+  padding: 1px 6px;
   word-break: break-all;
 }
 dl.facts {
@@ -367,7 +488,7 @@ dl.facts div {
   display: grid;
   grid-template-columns: minmax(130px, 200px) 1fr;
   gap: 16px;
-  padding: 10px 0;
+  padding: 12px 0;
   border-bottom: 1px solid var(--line);
 }
 dl.facts dt {
@@ -377,41 +498,62 @@ dl.facts dd {
   margin: 0;
 }
 
-/* Questions */
+/* Questions: cards that open. */
 details {
-  border-bottom: 1px solid var(--line);
-  padding: 16px 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0;
+  margin-bottom: 10px;
+  transition: border-color 0.15s;
 }
-details:first-of-type {
-  border-top: 1px solid var(--line);
+details:hover,
+details[open] {
+  border-color: var(--line-strong);
 }
 summary {
   cursor: pointer;
   list-style: none;
-  font-weight: 550;
+  font-weight: 650;
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 16px;
+  padding: 16px 20px;
 }
 summary::-webkit-details-marker {
   display: none;
 }
 summary::after {
-  content: "+";
-  font-family: var(--mono);
-  color: var(--dim);
+  content: "";
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background:
+    linear-gradient(var(--text), var(--text)) center / 10px 1.5px no-repeat,
+    linear-gradient(var(--text), var(--text)) center / 1.5px 10px no-repeat,
+    var(--bg-alt);
+  transition: transform 0.2s;
 }
 details[open] summary::after {
-  content: "−";
+  transform: rotate(45deg);
 }
 details p {
-  margin: 10px 0 0;
+  margin: 0;
+  padding: 0 20px 18px;
   color: var(--muted);
-  max-width: 68ch;
+  max-width: 72ch;
 }
 
+@media (max-width: 640px) {
+  .section {
+    padding: 72px 0;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+    animation: none !important;
   }
 }

@@ -146,43 +146,81 @@ const title = soon ? `${tool.name.en} (coming soon)` : `${tool.name.en}, free an
     color: var(--muted);
   }
   .body {
-    border-top: 0;
-    padding-top: 48px;
+    padding-top: 64px;
   }
   .cols {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 56px;
+    gap: 24px;
+  }
+  .cols > div {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 30px 30px 22px;
+    box-shadow: var(--shadow);
   }
   .cols h2 {
-    font-size: 1.2rem;
+    font-size: 1.45rem;
+    margin-bottom: 16px;
   }
   .list {
-    margin: 0 0 16px;
+    margin: 0 0 12px;
     padding: 0;
     list-style: none;
-    border-top: 1px solid var(--line);
   }
   .list li {
-    padding: 10px 0;
+    position: relative;
+    padding: 11px 0 11px 36px;
     border-bottom: 1px solid var(--line);
+  }
+  .list li:last-child {
+    border-bottom: 0;
+  }
+  .list:not(.steps) li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 13px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--mint) 18%, transparent)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2313805a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")
+      center / 13px no-repeat;
   }
   .steps {
     counter-reset: step;
   }
   .steps li {
     counter-increment: step;
-    display: flex;
-    gap: 12px;
   }
   .steps li::before {
     content: counter(step);
-    font-family: var(--mono);
-    color: var(--dim);
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-family: var(--display);
+    font-size: 0.85rem;
+    font-weight: 750;
+    color: #fff;
+    background: var(--coral);
+  }
+  .steps li:nth-child(2)::before {
+    background: var(--amber);
+    color: #3a2600;
+  }
+  .steps li:nth-child(3)::before {
+    background: var(--mint);
   }
   .alt h2 {
-    font-size: 1.2rem;
-    margin-bottom: 16px;
+    font-size: 1.6rem;
+    margin-bottom: 20px;
   }
   .rel {
     list-style: none;
@@ -223,7 +261,10 @@ const title = soon ? `${tool.name.en} (coming soon)` : `${tool.name.en}, free an
   @media (max-width: 760px) {
     .cols {
       grid-template-columns: 1fr;
-      gap: 36px;
+      gap: 18px;
+    }
+    .cols > div {
+      padding: 24px 20px 16px;
     }
   }
 </style>

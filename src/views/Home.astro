@@ -4,70 +4,94 @@ import Icon from "../components/Icon.astro";
 import DownloadButton from "../components/DownloadButton.astro";
 import Shot from "../components/Shot.astro";
 import TourPlayer from "../components/TourPlayer.astro";
-import ToolIndex from "../components/ToolIndex.astro";
-import { TOOLS } from "../data/tools";
+import Ribbons from "../components/Ribbons.astro";
+import { AVAILABLE, CATEGORIES, TOOL_ICONS, toolUrl } from "../data/tools";
 import { FAQ } from "../data/faq";
 import { APP_NAME, DAPPCDN, DOWNLOAD, DOWNLOAD_READY, INSTALLER_SIZE, LATEST_VERSION } from "../site";
 
 const description =
   "Free Windows app: compress PDF, PDF to Word, merge PDF, HEIC to JPG, video to MP3 and more. Works offline: your files are never uploaded.";
 
+const color = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.color]));
+const groups = CATEGORIES.map((c) => ({ ...c, tools: AVAILABLE.filter((t) => t.category === c.id) })).filter((g) => g.tools.length);
+const GROUP_ICONS: Record<string, string> = { pdf: "file-pdf", image: "photo", document: "file-word", video: "movie", audio: "music", other: "apps" };
+// Two rows of tool names drifting past, under the hero; each half repeats so the loop has no seam.
+const half = Math.ceil(AVAILABLE.length / 2);
+const rows = [AVAILABLE.slice(0, half), AVAILABLE.slice(half)];
+
+const compare: [string, string, string][] = [
+  ["Your files", "Uploaded to someone's server", "Stay on your PC"],
+  ["File size", "Often capped on free plans", "No limit but your disk"],
+  ["Waiting", "Upload, queue, then download", "Starts at once"],
+  ["Account", "Often needed for more files", "None"],
+  ["Without internet", "Doesn't work", "Works"],
+  ["Price", "Free with limits, or a subscription", "Free"],
+];
 ---
 <Base description={description}>
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="copy">
-        <span class="label">Windows 10 and 11 · version {LATEST_VERSION} · free</span>
-        <h1>Convert and compress files on your own PC.</h1>
-        <p class="lead">
-          PDF to Word, smaller PDFs, iPhone photos to JPG, video to MP3, and more. Your files are never uploaded, so there is
-          no size limit, no queue and nothing to sign up for.
-        </p>
-        <div class="cta">
-          {DOWNLOAD_READY ? (
-            <a class="btn btn-primary btn-lg" href={DAPPCDN}><Icon name="download" />Download from dAppCDN</a>
-          ) : (
-            <DownloadButton large />
-          )}
-          <a class="btn btn-lg" href="/tools/">See all {TOOLS.length} tools</a>
-        </div>
-        {DOWNLOAD_READY && <a class="direct" href={DOWNLOAD} data-windows-only>Direct download from GitHub</a>}
+  <section class="hero band">
+    <Ribbons class="hero-ribbons" />
+    <div class="wrap hero-copy">
+      <span class="label">Windows 10 and 11 · v{LATEST_VERSION} · free</span>
+      <h1>Convert and compress files <span class="hl">on your own PC.</span></h1>
+      <p class="lead">
+        PDF to Word, smaller PDFs, iPhone photos to JPG, video to MP3 and {AVAILABLE.length - 4} more tools. Your files are never
+        uploaded, so there is no size limit, no queue and nothing to sign up for.
+      </p>
+      <div class="cta">
+        {DOWNLOAD_READY ? (
+          <a class="btn btn-bright btn-lg" href={DAPPCDN}><Icon name="download" />Download from dAppCDN</a>
+        ) : (
+          <DownloadButton large bright />
+        )}
+        <a class="btn btn-ghost btn-lg" href="#tools">See all {AVAILABLE.length} tools</a>
       </div>
+      {DOWNLOAD_READY && <a class="direct" href={DOWNLOAD} data-windows-only>Direct download from GitHub</a>}
+      <ul class="promises">
+        <li><Icon name="check" size={16} />Nothing uploaded</li>
+        <li><Icon name="check" size={16} />No account</li>
+        <li><Icon name="check" size={16} />No watermark</li>
+        <li><Icon name="check" size={16} />Works offline</li>
+      </ul>
+    </div>
 
+    <div class="wrap stage">
       <!-- The tour's first frame: a click plays it (with sound) in the tour player. -->
       <button class="poster tour-open" type="button" aria-label={`Play the one-minute tour of ${APP_NAME}`}>
         <img class="shot-light" src="/tour/tour-light.webp" alt="" width="1522" height="1062" loading="eager" fetchpriority="high" />
         <img class="shot-dark" src="/tour/tour-dark.webp" alt="" width="1522" height="1062" loading="lazy" />
         <span class="play" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg></span>
-        <span class="len" aria-hidden="true">1-minute tour · sound on</span>
+        <span class="len" aria-hidden="true">Watch the 1-minute tour · sound on</span>
       </button>
       <TourPlayer />
     </div>
   </section>
 
-  <section class="section after-hero">
+  <div class="ticker" aria-hidden="true">
+    {rows.map((row, i) => (
+      <div class:list={["track", { rev: i === 1 }]}>
+        {[0, 1].map(() => (
+          <div class="run">
+            {row.map((t) => (
+              <span class="chip" style={`--c:${color[t.category]}`}>
+                <Icon name={TOOL_ICONS[t.id] ?? "apps"} size={16} />{t.name.en}
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+
+  <section class="section how">
     <div class="wrap">
       <div class="section-head">
-        <h2>Built for the files on your desk</h2>
-        <p>No website to upload to, no account, no watermark. The app does the work on your computer, and it's free.</p>
+        <span class="label">How it works</span>
+        <h2>Three steps. Nothing leaves your desk.</h2>
+        <p>No website to upload to, no account, no watermark. The app does the work on your computer.</p>
       </div>
-      <div class="features">
-        <article class="feat">
-          <div class="ui ui-local" aria-hidden="true">
-            <div class="fileline">
-              <span class="ficon pdf"><Icon name="file-pdf" size={18} /></span>
-              <div><b>contract inchiriere.pdf</b><span class="mono">185.8 KB · This PC › Documents</span></div>
-            </div>
-            <div class="net">
-              <span><Icon name="globe" size={15} />Uploaded</span>
-              <b class="mono">0 bytes</b>
-            </div>
-          </div>
-          <h3>Nothing is uploaded</h3>
-          <p>Files are converted where they are. Contracts, IDs and family photos never pass through anyone's server.</p>
-        </article>
-
-        <article class="feat">
+      <ol class="steps">
+        <li class="step" style="--c:var(--coral)">
           <div class="ui ui-menu" aria-hidden="true">
             <div class="ctx">
               <div><Icon name="files" size={15} />Open</div>
@@ -82,63 +106,79 @@ const description =
               <div>Merge PDF</div>
             </div>
           </div>
-          <h3>Right-click in Explorer</h3>
-          <p>Select files, right-click, pick a tool. Results land next to the originals, which are never changed.</p>
-        </article>
-
-        <article class="feat">
+          <span class="n">01</span>
+          <h3>Drop your files in, or right-click them</h3>
+          <p>Drag files onto the app and it shows the tools that fit, or pick a tool right from the Explorer menu.</p>
+        </li>
+        <li class="step" style="--c:var(--amber)">
           <div class="ui ui-presets" aria-hidden="true">
             <span class="cap">What do you need it for</span>
             <div class="seg"><span class="on">For email</span><span>Balanced</span><span>Smallest</span><span>For print</span></div>
             <div class="est"><span class="mono">3.5 MB → about 1 MB</span><span class="go">Compress 2 files</span></div>
           </div>
-          <h3>Presets in plain words</h3>
-          <p>Pick what the file is for and the app sets the rest. You see the result size before you start.</p>
-        </article>
-      </div>
+          <span class="n">02</span>
+          <h3>Say what it's for</h3>
+          <p>Presets in plain words set everything for you, and you see how big the result will be before you start.</p>
+        </li>
+        <li class="step" style="--c:var(--mint)">
+          <div class="ui ui-local" aria-hidden="true">
+            <div class="fileline">
+              <span class="ficon pdf"><Icon name="file-pdf" size={18} /></span>
+              <div><b>Q3 report_compressed.pdf</b><span class="mono">3.3 MB → 44.6 KB</span></div>
+            </div>
+            <div class="net">
+              <span><Icon name="globe" size={15} />Uploaded</span>
+              <b class="mono">0 bytes</b>
+            </div>
+          </div>
+          <span class="n">03</span>
+          <h3>Done, next to the original</h3>
+          <p>The result is a new file beside the old one. Your originals are never changed, and nothing went online.</p>
+        </li>
+      </ol>
     </div>
   </section>
 
   <section class="section alt" id="tools">
     <div class="wrap">
-      <div class="section-head">
-        <h2>{TOOLS.length} tools, all in one app</h2>
-        <p>Every one works on your PC, offline, and is free.</p>
+      <div class="section-head center">
+        <span class="label">{AVAILABLE.length} tools in one app</span>
+        <h2>One app instead of a dozen websites</h2>
+        <p>PDF, photos, documents, video and audio. Every tool works offline and is free.</p>
       </div>
-      <ToolIndex />
+      <div class="cats">
+        {groups.map((g) => (
+          <article class="cat" style={`--c:${g.color}`}>
+            <header>
+              <span class="cat-ic"><Icon name={GROUP_ICONS[g.id] ?? "apps"} size={22} /></span>
+              <h3>{g.name.en}</h3>
+              <span class="count mono">{g.tools.length}</span>
+            </header>
+            <ul>
+              {g.tools.map((t) => (
+                <li><a href={toolUrl(t, "en")}><Icon name={TOOL_ICONS[t.id] ?? "apps"} size={15} />{t.name.en}</a></li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+      <p class="more"><a class="btn btn-primary" href="/tools/"><Icon name="search" />Search all {AVAILABLE.length} tools</a></p>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap detail">
-      <div class="backdrop detail-shot">
-        <Shot name="tool" alt="Compress PDF: presets, a size estimate and the files to compress" />
-      </div>
-      <div>
-        <h2>Every option, one click away</h2>
-        <p class="muted">Each tool opens with a preset that fits most people. The rest is explained without jargon.</p>
-        <ul class="ticks">
-          <li><Icon name="check" size={17} />Keep it under a size you choose: 10 MB, 2 MB, 500 KB</li>
-          <li><Icon name="check" size={17} />Compare before and after, at 100%</li>
-          <li><Icon name="check" size={17} />Hundreds of files at once, each with its own progress</li>
-          <li><Icon name="check" size={17} />Works without Microsoft Word, too</li>
-          <li><Icon name="check" size={17} />Light and dark, like your Windows</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="section alt">
+  <section class="band privacy-band">
     <div class="wrap privacy">
-      <div>
-        <h2>What the app sends over the internet</h2>
-        <p class="muted">Almost nothing, and never your files. <a href="/privacy/">Privacy details</a></p>
+      <div class="zero">
+        <span class="label">Privacy</span>
+        <p class="big"><span>0</span> bytes</p>
+        <p class="lead">of your files go over the internet. The app sends almost nothing at all. <a href="/privacy/">Privacy details</a></p>
       </div>
       <table class="sends">
+        <caption>What the app sends over the internet</caption>
         <tbody>
           <tr><th>Your files</th><td>Nothing. Every conversion runs on your PC.</td></tr>
           <tr><th>Update check</th><td>Once a day, the version number only. You can turn it off.</td></tr>
-          <tr><th>Extra engines</th><td>FFmpeg, LibreOffice or pdf2docx come from their official sources the first time a tool needs one, after you click.</td></tr>
+          <tr><th>Extra engines</th><td>FFmpeg, LibreOffice or an AI model come from their official sources the first time a tool needs one, after you click.</td></tr>
           <tr><th>Tracking</th><td>None. No analytics in the app, no cookies on this site.</td></tr>
         </tbody>
       </table>
@@ -146,70 +186,185 @@ const description =
   </section>
 
   <section class="section">
-    <div class="wrap qa">
-      <div>
-        <h2>Questions</h2>
-        <p class="muted"><a href="/faq/">All questions</a></p>
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="label">Compared</span>
+        <h2>Why not just use a website?</h2>
+        <p>Online converters are handy until the file is a contract, a passport scan or a 2 GB video.</p>
       </div>
-      <div>
-        {FAQ.slice(0, 5).map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      <div class="compare" role="table" aria-label="Online converters compared with MQKit">
+        <div class="row head" role="row">
+          <span role="columnheader"></span>
+          <span role="columnheader">Online converters</span>
+          <span role="columnheader" class="us"><img src="/icon.svg" alt="" width="20" height="20" />{APP_NAME}</span>
+        </div>
+        {compare.map(([what, them, us]) => (
+          <div class="row" role="row">
+            <span role="rowheader">{what}</span>
+            <span role="cell" class="them"><Icon name="eye" size={15} />{them}</span>
+            <span role="cell" class="us"><Icon name="check" size={16} />{us}</span>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
-  <section class="closing">
-    <div class="wrap closing-row">
-      <img src="/icon.svg" alt="" width="56" height="56" />
-      <div>
-        <h2>{APP_NAME} for Windows</h2>
-        <p class="muted">Windows 10 and 11 · {INSTALLER_SIZE} · no admin rights · free</p>
+  <section class="section alt">
+    <div class="wrap detail">
+      <div class="backdrop detail-shot">
+        <Shot name="tool" alt="Compress PDF: presets, a size estimate and the files to compress" />
       </div>
-      <DownloadButton large />
+      <div>
+        <span class="label">Made for people, not manuals</span>
+        <h2>Every option, one click away</h2>
+        <p class="muted">Each tool opens with a preset that fits most people. The rest is explained without jargon.</p>
+        <ul class="ticks">
+          <li><Icon name="check" size={17} />Keep it under a size you choose: 10 MB, 2 MB, 500 KB</li>
+          <li><Icon name="check" size={17} />Compare before and after, at 100%</li>
+          <li><Icon name="check" size={17} />Hundreds of files at once, each with its own progress</li>
+          <li><Icon name="check" size={17} />Every tool has a number: type ID:12 to open it</li>
+          <li><Icon name="check" size={17} />In 11 languages, light and dark, like your Windows</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap qa">
+      <div>
+        <span class="label">Questions</span>
+        <h2>Good to know</h2>
+        <p class="muted">Short answers to what people ask most. <a href="/faq/">All questions</a></p>
+      </div>
+      <div>
+        {FAQ.slice(0, 6).map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band closing">
+    <Ribbons class="closing-ribbons" />
+    <div class="wrap closing-in">
+      <img class="app-icon" src="/icon.svg" alt="" width="96" height="96" />
+      <h2>Get {APP_NAME} for Windows</h2>
+      <p class="lead">Windows 10 and 11 · {INSTALLER_SIZE} · no admin rights · free</p>
+      <div class="cta">
+        {DOWNLOAD_READY ? (
+          <a class="btn btn-bright btn-lg" href={DAPPCDN}><Icon name="download" />Download from dAppCDN</a>
+        ) : (
+          <DownloadButton large bright />
+        )}
+        <a class="btn btn-ghost btn-lg" href="/download/">Installer details</a>
+      </div>
+      {DOWNLOAD_READY && <a class="direct" href={DOWNLOAD} data-windows-only>Direct download from GitHub</a>}
     </div>
   </section>
 </Base>
 
 <style>
+  /* Hero: a navy band, the ribbons flowing out behind the tour, which sits
+     half on the band and half on the paper below. */
   .hero {
-    padding: 72px 0 0;
+    padding: 84px 0 0;
+    overflow: hidden;
   }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-    gap: 56px;
+  .hero :global(.hero-ribbons) {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    bottom: 220px;
+    height: min(560px, 46vw);
+    z-index: -1;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 220px;
+    z-index: -1;
+    background: var(--bg);
+  }
+  .hero-copy {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
     align-items: center;
   }
-  .copy h1 {
-    max-width: 14ch;
+  .hero h1 {
+    max-width: 15ch;
+    margin-bottom: 0.35em;
+  }
+  .hl {
+    background: linear-gradient(90deg, #ff8a5c, #ffc24a 40%, #4fe0ad 75%, #6cc4ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero .lead {
+    margin-inline: auto;
   }
   .cta {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 12px;
     flex-wrap: wrap;
-    margin-top: 30px;
+    margin-top: 32px;
   }
   .direct {
     display: inline-block;
-    margin-top: 14px;
-    color: var(--muted);
+    margin-top: 16px;
+    font-size: 0.94rem;
     text-decoration: underline;
     text-underline-offset: 3px;
   }
-  .direct:hover {
-    color: var(--text);
+  .band .direct {
+    color: var(--ink-muted);
+  }
+  .band .direct:hover {
+    color: #fff;
+  }
+  .promises {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 22px;
+    list-style: none;
+    padding: 0;
+    margin: 30px 0 0;
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+  }
+  .promises li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .promises :global(svg) {
+    color: var(--mint);
+  }
+  .stage {
+    position: relative;
+    margin-top: 56px;
+    max-width: 1000px;
   }
   .poster {
     position: relative;
     display: block;
+    width: 100%;
     padding: 0;
-    border: 1px solid var(--line);
-    border-radius: 12px;
+    border: 0;
+    border-radius: 18px;
     overflow: hidden;
     background: var(--surface);
     cursor: pointer;
-    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 24px 48px -24px rgba(16, 24, 40, 0.35);
-    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.12),
+      0 0 0 9px rgba(255, 255, 255, 0.06),
+      0 40px 80px -30px rgba(3, 10, 40, 0.7);
+    transition: transform 0.2s, box-shadow 0.2s;
   }
   .poster img {
     display: block;
@@ -220,66 +375,128 @@ const description =
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(8, 14, 28, 0.35), transparent 45%);
+    background: linear-gradient(to top, rgba(6, 11, 29, 0.55), transparent 40%);
     pointer-events: none;
   }
   .poster .play {
     position: absolute;
     left: 50%;
     top: 50%;
-    width: 72px;
-    height: 72px;
-    margin: -36px 0 0 -36px;
+    width: 84px;
+    height: 84px;
+    margin: -42px 0 0 -42px;
     border-radius: 50%;
     display: grid;
     place-items: center;
     padding-left: 4px;
-    background: #1f66d9;
+    background: var(--coral);
     color: #fff;
-    box-shadow: 0 8px 24px rgba(16, 40, 90, 0.45);
+    box-shadow: 0 0 0 10px rgba(255, 103, 64, 0.22), 0 14px 30px rgba(120, 30, 0, 0.4);
     z-index: 1;
-    transition: transform 0.15s;
+    transition: transform 0.2s;
   }
   .poster .len {
     position: absolute;
-    left: 14px;
-    bottom: 12px;
+    left: 20px;
+    bottom: 16px;
     z-index: 1;
     color: #fff;
-    font-size: 0.85rem;
-    font-weight: 600;
+    font-size: 0.92rem;
+    font-weight: 650;
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
   }
   .poster:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 30px 56px -24px rgba(16, 24, 40, 0.45);
+    transform: translateY(-3px);
   }
   .poster:hover .play {
-    transform: scale(1.08);
-  }
-  .after-hero {
-    border-top: 0;
+    transform: scale(1.07);
   }
 
-  /* Features */
-  .features {
+  /* The tools drifting past */
+  .ticker {
+    padding: 44px 0 0;
+    overflow: hidden;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    gap: 12px;
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   }
-  .feat h3 {
-    margin: 20px 0 6px;
-    font-size: 1.05rem;
+  .track {
+    display: flex;
+    width: max-content;
+    animation: drift 90s linear infinite;
   }
-  .feat p {
+  .track.rev {
+    animation-direction: reverse;
+    animation-duration: 110s;
+  }
+  .run {
+    display: flex;
+    gap: 10px;
+    padding-right: 10px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px 8px 12px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font-size: 0.92rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .chip :global(svg) {
+    color: var(--c);
+  }
+  @keyframes drift {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* How it works */
+  .how {
+    padding-top: 80px;
+  }
+  .steps {
+    list-style: none;
+    padding: 0;
     margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+  .step {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 14px 14px 26px;
+    box-shadow: var(--shadow);
+  }
+  .step .n {
+    display: block;
+    margin: 22px 12px 4px;
+    font-family: var(--display);
+    font-size: 2.6rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--c);
+  }
+  .step h3 {
+    margin: 10px 12px 6px;
+    font-size: 1.15rem;
+  }
+  .step p {
+    margin: 0 12px;
     color: var(--muted);
   }
   .ui {
-    height: 210px;
+    height: 200px;
     border-radius: 14px;
-    border: 1px solid var(--line);
-    background: var(--bg-alt);
+    background: color-mix(in srgb, var(--c) 12%, var(--bg-alt));
     padding: 22px;
     position: relative;
     overflow: hidden;
@@ -298,7 +515,7 @@ const description =
     gap: 12px;
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 10px;
+    border-radius: 12px;
     padding: 12px 14px;
   }
   .fileline div {
@@ -307,7 +524,10 @@ const description =
     min-width: 0;
   }
   .fileline b {
-    font-weight: 600;
+    font-weight: 650;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .fileline .mono {
     font-size: 0.72rem;
@@ -317,13 +537,13 @@ const description =
     width: 34px;
     height: 34px;
     flex: none;
-    border-radius: 8px;
+    border-radius: 9px;
     display: grid;
     place-items: center;
   }
   .ficon.pdf {
-    color: #c2410c;
-    background: #fdeee6;
+    color: #d8461f;
+    background: #ffe9e1;
   }
   .net {
     justify-content: space-between;
@@ -336,22 +556,19 @@ const description =
   }
   .net b {
     color: var(--ok);
-    font-weight: 600;
-  }
-  .ui-menu {
-    padding: 18px;
+    font-weight: 650;
   }
   .ctx,
   .sub {
     position: absolute;
     background: var(--surface);
     border: 1px solid var(--line-strong);
-    border-radius: 8px;
+    border-radius: 10px;
     padding: 4px;
-    box-shadow: 0 8px 24px -10px rgba(16, 24, 40, 0.3);
+    box-shadow: 0 10px 26px -12px rgba(16, 24, 40, 0.35);
   }
   .ctx {
-    left: 18px;
+    left: 20px;
     top: 18px;
     width: 58%;
   }
@@ -361,7 +578,7 @@ const description =
     align-items: center;
     gap: 9px;
     padding: 6px 10px;
-    border-radius: 5px;
+    border-radius: 6px;
     color: var(--text);
   }
   .ctx :global(svg) {
@@ -397,11 +614,7 @@ const description =
   }
   .seg {
     display: flex;
-    flex-wrap: wrap;
     gap: 6px;
-  }
-  .seg {
-    flex-wrap: nowrap;
   }
   .seg span {
     padding: 4px 9px;
@@ -412,10 +625,10 @@ const description =
     white-space: nowrap;
   }
   .seg .on {
-    background: var(--accent-soft);
-    border-color: var(--accent);
-    color: var(--accent);
-    font-weight: 600;
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+    font-weight: 650;
   }
   .est {
     display: flex;
@@ -424,41 +637,271 @@ const description =
     gap: 10px;
     margin-top: 8px;
     padding-top: 14px;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid color-mix(in srgb, var(--c) 30%, var(--line));
   }
   .est .mono {
     font-size: 0.76rem;
   }
   .go {
-    background: var(--accent);
+    background: var(--ink);
     color: #fff;
-    border-radius: 6px;
-    padding: 5px 10px;
+    border-radius: 999px;
+    padding: 5px 12px;
     font-size: 0.78rem;
-    font-weight: 600;
+    font-weight: 650;
     white-space: nowrap;
+  }
+  :root[data-theme="dark"] .seg .on,
+  :root[data-theme="dark"] .go {
+    background: var(--ink-text);
+    border-color: var(--ink-text);
+    color: #0a1026;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .seg .on,
+    :root:not([data-theme="light"]) .go {
+      background: var(--ink-text);
+      border-color: var(--ink-text);
+      color: #0a1026;
+    }
+  }
+
+  /* Tools by kind */
+  .cats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .cat {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 24px 22px 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .cat::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 5px;
+    background: var(--c);
+  }
+  .cat header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .cat-ic {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    color: var(--c);
+    background: color-mix(in srgb, var(--c) 13%, transparent);
+  }
+  .cat h3 {
+    margin: 0;
+    flex: 1;
+    font-family: var(--display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .count {
+    min-width: 30px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    text-align: center;
+    color: var(--c);
+    background: color-mix(in srgb, var(--c) 13%, transparent);
+    font-weight: 600;
+  }
+  .cat ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .cat li a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 8px;
+    margin: 0 -8px;
+    border-radius: 8px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+  .cat li a :global(svg) {
+    color: var(--dim);
+    flex: none;
+  }
+  .cat li a:hover {
+    background: color-mix(in srgb, var(--c) 9%, transparent);
+  }
+  .cat li a:hover :global(svg) {
+    color: var(--c);
+  }
+  .more {
+    margin: 36px 0 0;
+    text-align: center;
+  }
+
+  /* Privacy */
+  .privacy-band {
+    padding: 96px 0;
+    overflow: hidden;
+  }
+  .privacy-band::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url("/ribbons.svg") right -120px bottom -60px / auto 85% no-repeat;
+    opacity: 0.35;
+  }
+  .privacy {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 64px;
+    align-items: center;
+  }
+  .big {
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(3.4rem, 8vw, 6.2rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+    color: #fff;
+  }
+  .big span {
+    color: var(--mint);
+  }
+  .zero .lead {
+    margin-top: 14px;
+  }
+  .sends {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--ink-line);
+    border-radius: var(--radius-lg);
+    backdrop-filter: blur(6px);
+  }
+  .sends caption {
+    text-align: left;
+    padding: 0 0 14px;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+  }
+  .sends th,
+  .sends td {
+    text-align: left;
+    vertical-align: top;
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--ink-line);
+  }
+  .sends tr:last-child th,
+  .sends tr:last-child td {
+    border-bottom: 0;
+  }
+  .sends th {
+    width: 160px;
+    color: #fff;
+    font-weight: 650;
+  }
+  .sends td {
+    color: var(--ink-muted);
+  }
+
+  /* Compared */
+  .compare {
+    max-width: 900px;
+    margin-inline: auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr 1.1fr;
+    border-bottom: 1px solid var(--line);
+  }
+  .row:last-child {
+    border-bottom: 0;
+  }
+  .row > span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 22px;
+  }
+  .row > span:first-child {
+    font-weight: 650;
+  }
+  .row .them {
+    color: var(--muted);
+  }
+  .row .them :global(svg) {
+    color: var(--dim);
+    flex: none;
+  }
+  .row .us {
+    background: color-mix(in srgb, var(--mint) 9%, transparent);
+    font-weight: 600;
+  }
+  .row .us :global(svg) {
+    color: var(--ok);
+    flex: none;
+  }
+  .row.head > span {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--muted);
+    padding-block: 13px;
+  }
+  .row.head .us {
+    color: var(--text);
+    font-family: var(--display);
+    font-size: 1.05rem;
+    font-weight: 750;
+  }
+  .row.head .us img {
+    border-radius: 5px;
   }
 
   /* Detail */
   .detail {
     display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
-    gap: 56px;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: 64px;
     align-items: center;
   }
   .detail-shot {
-    padding: 36px;
+    padding: 40px;
   }
   .ticks {
     list-style: none;
     padding: 0;
-    margin: 22px 0 0;
+    margin: 24px 0 0;
     display: grid;
-    gap: 11px;
+    gap: 12px;
   }
   .ticks li {
     display: flex;
-    gap: 10px;
+    gap: 11px;
     align-items: flex-start;
   }
   .ticks :global(svg) {
@@ -467,85 +910,115 @@ const description =
     margin-top: 4px;
   }
 
-  /* Privacy */
-  .privacy {
-    display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    gap: 56px;
-    align-items: start;
-  }
-  .sends {
-    width: 100%;
-    border-collapse: collapse;
-    border-top: 1px solid var(--line-strong);
-  }
-  .sends th,
-  .sends td {
-    text-align: left;
-    vertical-align: top;
-    padding: 13px 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .sends th {
-    width: 150px;
-    padding-right: 20px;
-    font-weight: 600;
-  }
-  .sends td {
-    color: var(--muted);
-  }
+  /* Questions */
   .qa {
     display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    gap: 56px;
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    gap: 64px;
     align-items: start;
   }
 
   /* Closing */
   .closing {
-    border-top: 1px solid var(--line);
-    padding: 56px 0;
+    padding: 104px 0 230px;
+    text-align: center;
+    overflow: hidden;
   }
-  .closing-row {
+  .closing :global(.closing-ribbons) {
+    position: absolute;
+    left: 0;
+    bottom: -40px;
+    width: 100%;
+    height: 300px;
+    z-index: -1;
+    transform: scaleX(-1);
+    opacity: 0.85;
+  }
+  .closing-in {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 22px;
-    flex-wrap: wrap;
   }
-  .closing-row img {
-    filter: drop-shadow(0 8px 14px rgba(16, 60, 140, 0.35));
+  .app-icon {
+    width: 96px;
+    height: 96px;
+    margin-bottom: 26px;
+    filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.45));
   }
-  .closing-row > div {
-    flex: 1;
-    min-width: 220px;
-  }
-  .closing h2 {
-    margin-bottom: 2px;
-  }
-  .closing p {
+  .closing .lead {
     margin: 0;
   }
 
-  @media (max-width: 960px) {
-    .hero-grid,
+  @media (max-width: 980px) {
+    .steps,
+    .cats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
     .detail,
     .qa,
     .privacy {
       grid-template-columns: 1fr;
-      gap: 36px;
-    }
-    .features {
-      grid-template-columns: 1fr;
-      max-width: 520px;
+      gap: 40px;
     }
   }
-  @media (max-width: 560px) {
+  @media (max-width: 680px) {
+    .hero {
+      padding-top: 56px;
+    }
+    .hero::after {
+      height: 90px;
+    }
+    .hero :global(.hero-ribbons) {
+      bottom: 90px;
+      height: 150px;
+    }
+    .privacy-band::before {
+      display: none;
+    }
+    .stage {
+      margin-top: 40px;
+    }
+    .poster .len {
+      display: none;
+    }
+    .poster .play {
+      width: 64px;
+      height: 64px;
+      margin: -32px 0 0 -32px;
+    }
+    .steps,
+    .cats {
+      grid-template-columns: 1fr;
+    }
     .detail-shot {
       padding: 16px;
     }
+    .row {
+      grid-template-columns: 1fr 1fr;
+    }
+    .row > span:first-child {
+      grid-column: 1 / -1;
+      padding-bottom: 0;
+    }
+    .row.head > span:first-child {
+      display: none;
+    }
+    .row > span {
+      padding: 12px 16px;
+    }
     .sends th {
-      width: 104px;
+      width: 110px;
       padding-right: 12px;
+    }
+    .sends th,
+    .sends td {
+      padding: 14px 16px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .track {
+      animation: none;
+      flex-wrap: wrap;
     }
   }
 </style>

@@ -1,0 +1,43 @@
+---
+// The app icon's ribbons as a stream across the whole width: thin where they
+// come in on the left, fanning out to the right, like a file turning into
+// other formats. Stretched to its box (preserveAspectRatio="none").
+interface Props {
+  class?: string;
+}
+const { class: cls } = Astro.props;
+const left = [292, 304, 316, 328, 340];
+const right = [40, 180, 320, 460, 600];
+const colors = ["#ff6740", "#ffb429", "#1cc28c", "#33a6f4"];
+const curve = (k: number) => `C760 ${left[k]} 980 ${right[k]} 1600 ${right[k]}`;
+const back = (k: number) => `C980 ${right[k]} 760 ${left[k]} 0 ${left[k]}`;
+const bands = colors.map((c, k) => ({
+  c,
+  d: `M0 ${left[k]}${curve(k)}L1600 ${right[k + 1]}${back(k + 1)}Z`,
+}));
+const seams = [1, 2, 3].map((k) => `M0 ${left[k]}${curve(k)}`);
+---
+<svg class:list={["ribbons", cls]} viewBox="0 0 1600 600" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="rb-shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".22" />
+      <stop offset=".5" stop-color="#fff" stop-opacity="0" />
+      <stop offset="1" stop-color="#000" stop-opacity=".12" />
+    </linearGradient>
+    <clipPath id="rb-clip">{bands.map((b) => <path d={b.d} />)}</clipPath>
+  </defs>
+  <g clip-path="url(#rb-clip)">
+    {bands.map((b) => <path d={b.d} fill={b.c} />)}
+    <rect width="1600" height="600" fill="url(#rb-shine)" />
+  </g>
+  <g fill="none" stroke="var(--ink)" stroke-width="4" vector-effect="non-scaling-stroke">
+    {seams.map((d) => <path d={d} />)}
+  </g>
+</svg>
+
+<style>
+  .ribbons {
+    display: block;
+    pointer-events: none;
+  }
+</style>

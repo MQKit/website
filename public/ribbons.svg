@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" preserveAspectRatio="xMaxYMax meet">
+  <!-- The app icon's ribbons (a file turning into other formats), flowing out to the right. -->
+  <defs>
+    <linearGradient id="c" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff6740" stop-opacity="0"/><stop offset=".38" stop-color="#ff6740" stop-opacity=".9"/><stop offset="1" stop-color="#ff7a4f"/></linearGradient>
+    <linearGradient id="a" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffb429" stop-opacity="0"/><stop offset=".38" stop-color="#ffb429" stop-opacity=".9"/><stop offset="1" stop-color="#ffc24a"/></linearGradient>
+    <linearGradient id="m" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1cc28c" stop-opacity="0"/><stop offset=".38" stop-color="#1cc28c" stop-opacity=".9"/><stop offset="1" stop-color="#2fd39b"/></linearGradient>
+    <linearGradient id="s" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#33a6f4" stop-opacity="0"/><stop offset=".38" stop-color="#33a6f4" stop-opacity=".9"/><stop offset="1" stop-color="#4fb6ff"/></linearGradient>
+    <linearGradient id="l" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0b1745" stop-opacity="0"/><stop offset=".4" stop-color="#0b1745" stop-opacity=".9"/><stop offset="1" stop-color="#0b1745"/></linearGradient>
+  </defs>
+  <path fill="url(#c)" d="M0 330C520 330 720 -40 1200 -40L1200 130C720 130 520 350 0 350Z"/>
+  <path fill="url(#a)" d="M0 350C520 350 720 130 1200 130L1200 300C720 300 520 370 0 370Z"/>
+  <path fill="url(#m)" d="M0 370C520 370 720 300 1200 300L1200 470C720 470 520 390 0 390Z"/>
+  <path fill="url(#s)" d="M0 390C520 390 720 470 1200 470L1200 640C720 640 520 410 0 410Z"/>
+  <g fill="none" stroke="url(#l)" stroke-width="5">
+    <path d="M0 350C520 350 720 130 1200 130"/>
+    <path d="M0 370C520 370 720 300 1200 300"/>
+    <path d="M0 390C520 390 720 470 1200 470"/>
+  </g>
+</svg>

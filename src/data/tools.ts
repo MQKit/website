@@ -558,12 +558,12 @@ export const AVAILABLE = TOOLS.filter((x) => x.release === "available");
 export const UPCOMING = TOOLS.filter((x) => x.release !== "available");
 
 export const CATEGORIES: { id: Category; name: T; color: string }[] = [
-  { id: "pdf", name: t("PDF", "PDF"), color: "#d4552c" },
-  { id: "image", name: t("Images", "Imagini"), color: "#138a63" },
-  { id: "document", name: t("Documents", "Documente"), color: "#2667b0" },
-  { id: "video", name: t("Video", "Video"), color: "#7166d6" },
-  { id: "audio", name: t("Audio", "Audio"), color: "#9a5bc8" },
-  { id: "other", name: t("Other", "Altele"), color: "#5d6b7d" },
+  { id: "pdf", name: t("PDF", "PDF"), color: "#e5532d" },
+  { id: "image", name: t("Images", "Imagini"), color: "#0f9f6e" },
+  { id: "document", name: t("Documents", "Documente"), color: "#2b79d6" },
+  { id: "video", name: t("Video", "Video"), color: "#7357e6" },
+  { id: "audio", name: t("Audio", "Audio"), color: "#d98a0b" },
+  { id: "other", name: t("Other", "Altele"), color: "#5f6d8c" },
 ];
 
 export const toolUrl = (tool: Tool, lang: Lang) => (lang === "ro" ? `/ro/unelte/${tool.slug.ro}/` : `/tools/${tool.slug.en}/`);
