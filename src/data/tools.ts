@@ -46,8 +46,8 @@ export const TOOLS: Tool[] = [
       "Turn a PDF into a Word document you can edit. With Microsoft Word installed it uses Word; without it, a free engine downloaded once. Presentations and designs keep their exact look.",
       "Transformă un PDF într-un document Word pe care îl poți modifica. Dacă ai Microsoft Word, îl folosește; altfel, un program gratuit descărcat o singură dată. Prezentările și designurile își păstrează aspectul exact."),
     points: l(
-      ["Editable text, or the exact look for slides and designs", "Works without Microsoft Word too", "Pages to convert, password-protected PDFs", "DOCX, and RTF or ODT through Word"],
-      ["Text editabil sau aspect identic, pentru prezentări și designuri", "Merge și fără Microsoft Word", "Alegi paginile, merge și cu PDF-uri cu parolă", "DOCX, plus RTF sau ODT prin Word"]),
+      ["Editable text, or the exact look for slides and designs", "Scans and image-only PDFs too: their text is read first", "Works without Microsoft Word too", "Pages to convert, password-protected PDFs", "DOCX, and RTF or ODT through Word"],
+      ["Text editabil sau aspect identic, pentru prezentări și designuri", "Și scanări sau PDF-uri din imagini: textul lor e citit întâi", "Merge și fără Microsoft Word", "Alegi paginile, merge și cu PDF-uri cu parolă", "DOCX, plus RTF sau ODT prin Word"]),
     formats: "PDF → DOCX, RTF, ODT",
   },
   {
@@ -329,8 +329,8 @@ export const TOOLS: Tool[] = [
     name: t("OCR", "OCR"),
     short: t("Text from scans", "Text din scanări"),
     description: t("Make scanned PDFs and photos of documents searchable and copyable, or take their text out.", "Fă PDF-urile scanate și pozele de documente căutabile și copiabile sau scoate textul din ele."),
-    points: l(["Searchable PDF, text or Word", "Many languages at once", "Crooked pages straightened"], ["PDF căutabil, text sau Word", "Mai multe limbi deodată", "Paginile strâmbe îndreptate"]),
-    formats: "PDF, JPG, PNG → PDF, TXT, DOCX",
+    points: l(["Searchable PDF or plain text", "The right letters in 12 languages, the language found by itself", "Pages read whichever way up they were scanned", "Table lines ignored, numbers kept whole"], ["PDF căutabil sau text simplu", "Literele corecte în 12 limbi, limba găsită singură", "Paginile citite oricum ar fi fost scanate", "Liniile tabelelor ignorate, numerele păstrate întregi"]),
+    formats: "PDF, JPG, PNG, TIFF, HEIC → PDF, TXT",
   },
   {
     id: "pdf-to-excel", category: "document", release: "available",

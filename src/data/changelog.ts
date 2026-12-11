@@ -12,6 +12,32 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "1.3.0",
+    date: "2026-12-11",
+    summary: {
+      en: "PDF to Word for scans and image-only PDFs, a more exact text reader, and logs for support.",
+      ro: "PDF în Word și pentru scanări și PDF-uri din imagini, un cititor de text mai exact și jurnale pentru suport.",
+    },
+    items: {
+      en: [
+        "PDF to Word now gives editable text for PDFs with no real text: scans, photographed pages, documents whose letters are drawn as shapes",
+        "A new text reader for OCR and PDF to Word: the right letters in 12 languages (ă, ß, ł, é…), without adding a language to Windows. Downloaded once, the first time it's needed",
+        "Table lines are no longer read as letters, numbers stay whole, and the language of a page is recognised by itself",
+        "Pages that are photos stay photos in Word",
+        "Export logs: Settings › Export logs, or Save details for support after an error, makes a ZIP to send with your message, without your file names",
+        "Security updates of components (spreadsheet reading, JSON)",
+      ],
+      ro: [
+        "PDF în Word dă acum text editabil și pentru PDF-uri fără text adevărat: scanări, pagini fotografiate, documente cu literele desenate",
+        "Un cititor de text nou pentru OCR și PDF în Word: literele corecte în 12 limbi (ă, ß, ł, é…), fără să adaugi limba în Windows. Se descarcă o dată, prima oară când e nevoie de el",
+        "Liniile tabelelor nu mai sunt citite ca litere, numerele rămân întregi, iar limba paginii e recunoscută singură",
+        "Paginile care sunt poze rămân poze în Word",
+        "Exportul jurnalelor: Setări › Exportă jurnalele sau Salvează detaliile pentru suport după o eroare face un ZIP de trimis cu mesajul tău, fără numele fișierelor tale",
+        "Actualizări de securitate ale componentelor (citirea foilor de calcul, JSON)",
+      ],
+    },
+  },
+  {
     version: "1.2.0",
     date: "2026-11-18",
     summary: {
