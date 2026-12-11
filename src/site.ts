@@ -16,6 +16,13 @@ export const DOWNLOAD = `${REPO}/releases/download/v${LATEST_VERSION}/${INSTALLE
 /** From scripts\package.ps1 -Release; empty until the first release. */
 /** The homepage's first download: MQKit's page on dAppCDN (the same installer, mirrored). */
 export const DAPPCDN = "https://dappcdn.com/download/utilities/mqkit";
+// Product Hunt launch: 9 January 2027 at 00:01 Pacific (08:01 UTC); launch day ends 24 hours later.
+// The home page shows its badge from the start of the launch (drawn here, so no request goes to Product Hunt).
+export const PRODUCT_HUNT = {
+  url: "https://www.producthunt.com/products/mqkit",
+  from: "2027-01-09T08:01:00Z",
+  launchDayEnd: "2027-01-10T08:00:00Z",
+};
 export const INSTALLER_SHA256 = "33c656961069b0235d5ddd1ce8c724384bde8cb701a0953195ef5683f434ba3a";
 export const INSTALLER_SIZE = "15 MB";
 /** Until the first release, the download buttons say "coming soon". */

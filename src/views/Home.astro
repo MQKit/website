@@ -7,7 +7,7 @@ import TourPlayer from "../components/TourPlayer.astro";
 import Ribbons from "../components/Ribbons.astro";
 import { AVAILABLE, CATEGORIES, TOOL_ICONS, toolUrl } from "../data/tools";
 import { FAQ } from "../data/faq";
-import { APP_NAME, DAPPCDN, DOWNLOAD, DOWNLOAD_READY, INSTALLER_SIZE, LATEST_VERSION } from "../site";
+import { APP_NAME, DAPPCDN, DOWNLOAD, DOWNLOAD_READY, INSTALLER_SIZE, LATEST_VERSION, PRODUCT_HUNT } from "../site";
 
 const description =
   "Free Windows app: compress PDF, PDF to Word, merge PDF, HEIC to JPG, video to MP3 and more. Works offline: your files are never uploaded.";
@@ -32,6 +32,21 @@ const compare: [string, string, string][] = [
   <section class="hero band">
     <Ribbons class="hero-ribbons" />
     <div class="wrap hero-copy">
+      <!-- Shown by the script below once the Product Hunt launch has started. -->
+      <a class="ph" href={PRODUCT_HUNT.url} hidden data-from={PRODUCT_HUNT.from} data-day-end={PRODUCT_HUNT.launchDayEnd}>
+        <span class="ph-mark" aria-hidden="true">P</span>
+        <span class="ph-text">We're live on Product Hunt today</span>
+        <span class="ph-go" aria-hidden="true">→</span>
+      </a>
+      <script is:inline>
+        (() => {
+          const a = document.querySelector(".ph");
+          const now = Date.now();
+          if (!a || now < Date.parse(a.dataset.from)) return;
+          if (now >= Date.parse(a.dataset.dayEnd)) a.querySelector(".ph-text").textContent = "MQKit on Product Hunt";
+          a.hidden = false;
+        })();
+      </script>
       <span class="label">Windows 10 and 11 · v{LATEST_VERSION} · free</span>
       <h1>Convert and compress files <span class="hl">on your own PC.</span></h1>
       <p class="lead">
@@ -285,6 +300,47 @@ const compare: [string, string, string][] = [
     height: 220px;
     z-index: -1;
     background: var(--bg);
+  }
+  .ph {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+    padding: 6px 16px 6px 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .ph[hidden] {
+    display: none;
+  }
+  .ph:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+  .ph-mark {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #ff6154;
+    color: #fff;
+    font-family: var(--display, inherit);
+    font-weight: 800;
+    font-size: 0.95rem;
+  }
+  .ph-go {
+    color: var(--ink-muted);
+    transition: transform 0.15s;
+  }
+  .ph:hover .ph-go {
+    transform: translateX(3px);
   }
   .hero-copy {
     text-align: center;
