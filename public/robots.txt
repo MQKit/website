@@ -1,3 +1,8 @@
+# Every page is public, for search engines and AI tools alike.
+# Content Signals (contentsignals.org): this site may be used to show it in search results,
+# to answer questions in AI tools, and to train AI models.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
+
 Sitemap: https://mqkit.com/sitemap.xml

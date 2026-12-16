@@ -2,28 +2,79 @@
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { SITE, APP_NAME, LATEST_VERSION, REPO, COMPANY } from "../site";
+import { SITE, APP_NAME, LATEST_VERSION, REPO, COMPANY, DOWNLOAD, DAPPCDN, PRODUCT_HUNT } from "../site";
 
 interface Props {
   /** Short page title; the home page passes none. */
   title?: string;
   description: string;
+  /** More schema.org items for this page's JSON-LD, such as the FAQ's questions. */
+  schema?: Record<string, unknown>[];
 }
-const { title, description } = Astro.props;
+const { title, description, schema = [] } = Astro.props;
 const fullTitle = title ? `${title} · ${APP_NAME}` : `${APP_NAME}: the free offline file converter for Windows`;
 const canonical = new URL(Astro.url.pathname, SITE).href;
 
+// Who publishes the app, the site, and the app itself, linked by @id, on every page.
+const ORG = `${SITE}/#organization`;
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: APP_NAME,
-  applicationCategory: "UtilitiesApplication",
-  operatingSystem: "Windows 10, Windows 11",
-  softwareVersion: LATEST_VERSION,
-  url: SITE,
-  codeRepository: REPO,
-  offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
-  publisher: { "@type": "Organization", name: "Software Hive S.R.L.", url: COMPANY.site },
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": ORG,
+      name: "Software Hive",
+      legalName: COMPANY.name,
+      url: COMPANY.site,
+      logo: `${COMPANY.site}/logo.svg`,
+      email: COMPANY.email,
+      vatID: COMPANY.vat,
+      identifier: COMPANY.euid,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Str. Zorilor 23, Sat Voicești",
+        postalCode: "247745",
+        addressLocality: "Voicești",
+        addressRegion: "Vâlcea",
+        addressCountry: "RO",
+      },
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer support",
+        email: COMPANY.email,
+        url: `${SITE}/contact/`,
+        availableLanguage: ["en", "ro"],
+      },
+      sameAs: ["https://github.com/MQKit"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE}/#website`,
+      url: `${SITE}/`,
+      name: APP_NAME,
+      inLanguage: "en",
+      publisher: { "@id": ORG },
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${SITE}/#app`,
+      name: APP_NAME,
+      description: "Free Windows app to convert, compress and edit PDFs, images, documents, video and audio on your own PC. Files are never uploaded.",
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "Windows 10, Windows 11",
+      softwareVersion: LATEST_VERSION,
+      url: SITE,
+      image: `${SITE}/og.png`,
+      downloadUrl: DOWNLOAD,
+      license: "https://www.gnu.org/licenses/agpl-3.0.html",
+      isAccessibleForFree: true,
+      codeRepository: REPO,
+      offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
+      publisher: { "@id": ORG },
+      sameAs: [REPO, PRODUCT_HUNT.url, DAPPCDN],
+    },
+    ...schema,
+  ],
 };
 // Before the first paint: the saved theme, else the system's.
 const headScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}})();`;
@@ -36,6 +87,7 @@ const headScript = `(function(){var d=document.documentElement;try{var t=localSt
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="text/markdown" href={`${canonical}index.md`} />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icon-180.png" />

@@ -1,0 +1,30 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import { APP_NAME, COMPANY, REPO } from "../site";
+import { AVAILABLE } from "../data/tools";
+---
+<Base title="About" description={`What ${APP_NAME} is, who makes it, and why it works the way it does.`}>
+  <PageHead title={`About ${APP_NAME}`} lead={`A free Windows app that converts and compresses files on your own PC, made by ${COMPANY.name}, a software company in Romania.`} />
+  <div class="wrap"><article class="prose">
+    <h2>What it is</h2>
+    <p>
+      {APP_NAME} is one app with {AVAILABLE.length} tools for PDFs, photos, documents, video and audio: PDF to Word, compress PDF,
+      HEIC to JPG, video to MP3, OCR and many more. It runs on Windows 10 and 11, and every conversion happens on your computer.
+    </p>
+    <h2>How it works, and why</h2>
+    <ul>
+      <li><strong>Your files stay on your PC.</strong> Nothing is uploaded, so there is no size limit, no queue and no account. It works offline.</li>
+      <li><strong>Nothing changes without you.</strong> The app never updates itself. It tells you when a new version is out, and you decide.</li>
+      <li><strong>You can check it.</strong> The installer is signed by {COMPANY.name}, each download has its SHA-256 on the <a href="/download/">download page</a>, and the <a href={REPO}>source code</a> is public under the AGPL-3.0 license.</li>
+      <li><strong>Plain words.</strong> Presets say what a result is for, like “for email” or “smallest”, and the app shows how big it will be before you start.</li>
+    </ul>
+    <h2>Who makes it</h2>
+    <p>
+      {APP_NAME} is made and published by {COMPANY.name}, {COMPANY.address}. The company details are in the
+      <a href="/legal/">legal notice</a>, and the ways to reach us are on the <a href="/contact/">contact page</a>.
+    </p>
+    <h2>Price</h2>
+    <p>{APP_NAME} is free: there is no paid version, no trial, no watermark and no ads, at home or at work.</p>
+  </article></div>
+</Base>

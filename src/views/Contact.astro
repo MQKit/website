@@ -1,0 +1,32 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import { APP_NAME, COMPANY, REPO } from "../site";
+---
+<Base title="Contact" description={`How to reach the people who make ${APP_NAME}: email, bug reports and security reports.`}>
+  <PageHead title="Contact" lead={`Questions, problems, ideas: write to ${COMPANY.email}.`} />
+  <div class="wrap"><article class="prose">
+    <h2>Questions and help</h2>
+    <p>Write to <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>.</p>
+    <p>
+      If a file didn't convert, the app shows <strong>Save details for support</strong> under the error, and
+      <strong>Settings › Export logs</strong> saves the same kind of ZIP at any time. Attach it to your email: it says what went
+      wrong, and file and folder names are removed from it.
+    </p>
+    <h2>Bugs and ideas</h2>
+    <p>You can also open an issue on <a href={`${REPO}/issues`}>GitHub</a>, where you will see when it is fixed.</p>
+    <h2>Security</h2>
+    <p>
+      Report a vulnerability privately to <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>, or with
+      <a href={`${REPO}/security`}>Report a vulnerability</a> on GitHub, not in a public issue.
+    </p>
+    <h2>Company</h2>
+    <dl class="facts">
+      <div><dt>Company</dt><dd>{COMPANY.name}</dd></div>
+      <div><dt>Address</dt><dd>{COMPANY.address}</dd></div>
+      <div><dt>Email</dt><dd><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></dd></div>
+      <div><dt>Web</dt><dd><a href={COMPANY.site}>softwarehive.ro</a></dd></div>
+    </dl>
+    <p>Registration numbers are in the <a href="/legal/">legal notice</a>.</p>
+  </article></div>
+</Base>

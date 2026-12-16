@@ -2,9 +2,19 @@
 import Base from "../layouts/Base.astro";
 import PageHead from "../components/PageHead.astro";
 import { FAQ_GROUPS } from "../data/faq";
-import { COMPANY } from "../site";
+import { COMPANY, SITE } from "../site";
+
+const faqPage = {
+  "@type": "FAQPage",
+  "@id": `${SITE}/faq/#faq`,
+  mainEntity: FAQ_GROUPS.flatMap((g) => g.items).map(([q, a]) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: { "@type": "Answer", text: a },
+  })),
+};
 ---
-<Base title="FAQ" description="Short answers to the usual questions about the free, offline file converter for Windows.">
+<Base title="FAQ" description="Short answers to the usual questions about the free, offline file converter for Windows." schema={[faqPage]}>
   <PageHead title="Questions and answers" lead="Short answers to what people usually ask." />
 
   <div class="wrap faq">
