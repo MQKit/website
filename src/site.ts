@@ -7,7 +7,7 @@ export const SITE = "https://mqkit.com";
 export const APP_NAME = "MQKit";
 export const REPO = "https://github.com/MQKit/app";
 
-export const LATEST_VERSION = "1.3.1";
+export const LATEST_VERSION = "1.3.2";
 /** Release date of LATEST_VERSION (yyyy-mm-dd). */
 export const LATEST_DATE = "2026-12-29";
 export const INSTALLER_NAME = `MQKit-setup-${LATEST_VERSION}.exe`;
@@ -23,7 +23,7 @@ export const PRODUCT_HUNT = {
   from: "2027-01-09T08:01:00Z",
   launchDayEnd: "2027-01-10T08:00:00Z",
 };
-export const INSTALLER_SHA256 = "133e5d2dca2c2e0e6495466b670a1d028ea47b9f0ecaa3426086590cc5e00242";
+export const INSTALLER_SHA256 = "c6cdfbaf1ba90cf2798a9bd5b445c7bc8896cc8c1f0fcf9142c13c4b9630cd26";
 export const INSTALLER_SIZE = "15 MB";
 /** Until the first release, the download buttons say "coming soon". */
 export const DOWNLOAD_READY = INSTALLER_SHA256 !== "";

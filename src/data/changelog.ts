@@ -12,6 +12,26 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "1.3.2",
+    date: "2026-12-29",
+    summary: {
+      en: "Better text reading (OCR) on cards, shaded pages and turned pages.",
+      ro: "Citire mai bună a textului (OCR) pe carduri, pagini cu umbre și pagini întoarse.",
+    },
+    items: {
+      en: [
+        "Text on patterned, coloured or shaded backgrounds, such as cards and photographed pages, is read much better",
+        "Pages scanned upside down or sideways are recognised more reliably",
+        "The language of short documents is recognised more often, so accented letters come out right",
+      ],
+      ro: [
+        "Textul de pe fundaluri cu model, colorate sau umbrite, cum sunt cardurile și paginile fotografiate, se citește mult mai bine",
+        "Paginile scanate invers sau pe o parte sunt recunoscute mai sigur",
+        "Limba documentelor scurte e recunoscută mai des, așa că literele cu diacritice ies corect",
+      ],
+    },
+  },
+  {
     version: "1.3.1",
     date: "2026-12-29",
     summary: {
