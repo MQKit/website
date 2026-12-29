@@ -12,6 +12,40 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "1.3.1",
+    date: "2026-12-29",
+    summary: {
+      en: "Fixes across the tools: safer redaction, files in the right order, PDF forms that stay fillable and more.",
+      ro: "Reparații în mai multe unelte: acoperire mai sigură a datelor, fișiere în ordinea corectă, formulare PDF care rămân completabile și altele.",
+    },
+    items: {
+      en: [
+        "Redact PDF also removes words from form fields, notes, links, bookmarks and the title, and finds them when they are split over two lines. A protected PDF stays protected",
+        "Remove hidden data leaves nothing behind in PDFs, photos and videos, and photos keep the right way up",
+        "Files are added in the order of their names: scan, scan(1), scan(2) … scan(10)",
+        "Merged PDFs keep their forms fillable, and their layers",
+        "Joining different video or audio clips gives the right length",
+        "Spreadsheets: phone numbers, codes and very large numbers stay exactly as they were",
+        "Subtitles: the ones a video already has are kept, and WMV, FLV and OGV videos work too",
+        "Trimming works for MPG, VOB and OGV, and more audio formats and qualities convert without errors",
+        "Emoji in text placed on PDFs, and accented letters from old text files in Word to PDF",
+        "Clearer messages for damaged files, wrong passwords, empty archives and recordings with no sound",
+      ],
+      ro: [
+        "Acoperirea datelor în PDF șterge cuvintele și din câmpuri, note, linkuri, semne de carte și titlu și le găsește și când sunt rupte pe două rânduri. Un PDF cu parolă rămâne cu parolă",
+        "Ștergerea datelor ascunse nu mai lasă urme în PDF-uri, poze și video, iar pozele rămân în poziția corectă",
+        "Fișierele se adaugă în ordinea numelor: scan, scan(1), scan(2) … scan(10)",
+        "PDF-urile unite își păstrează formularele completabile și straturile",
+        "Unirea clipurilor video sau audio diferite dă durata corectă",
+        "Tabele: numerele de telefon, codurile și numerele foarte mari rămân exact cum erau",
+        "Subtitrări: cele pe care videoul le are deja se păstrează și merg și fișierele WMV, FLV și OGV",
+        "Tăierea merge la MPG, VOB și OGV, iar mai multe formate și calități audio se convertesc fără erori",
+        "Emoji în textul pus pe PDF-uri și litere cu diacritice din fișiere text vechi în Word în PDF",
+        "Mesaje mai clare pentru fișiere deteriorate, parole greșite, arhive goale și înregistrări fără sunet",
+      ],
+    },
+  },
+  {
     version: "1.3.0",
     date: "2026-12-11",
     summary: {
